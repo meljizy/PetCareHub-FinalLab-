@@ -1,0 +1,54 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="booking-section">
+    <div class="booking-container">
+        <div class="booking-header">
+            <h1 class="booking-title">Book {{ service_name }}</h1>
+            <p class="booking-subtitle">Schedule your pet care service</p>
+        </div>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="booking-card">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>🐾 Select Your Pet</label>
+                    <div class="select-box">
+                        {{ form.pet }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Select Date</label>
+                    {{ form.date }}
+                </div>
+
+                <div class="form-group">
+                    <label>🕐 Select Time</label>
+                    {{ form.time }}
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Additional Notes (Optional)</label>
+                    {{ form.notes }}
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="submit-btn">✨ Book Service</button>
+                    <a href="{% url 'services' %}" class="cancel-btn">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

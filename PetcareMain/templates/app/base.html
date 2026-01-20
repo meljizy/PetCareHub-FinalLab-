@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PetCare Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pet_type.css' %}">
+    <link rel="stylesheet" href="{% static 'css/care_tips.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/my_pets_new.css' %}">
+    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+    <link rel="stylesheet" href="{% static 'css/add_pet.css' %}">
+    <link rel="stylesheet" href="{% static 'css/edit_pet.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="logo">PETCARE HUB</div>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'pet_type' %}">Pet Type</a>
+        <a href="{% url 'services' %}">Services</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_pets' %}">My Pets</a>
+            <a href="{% url 'add_pet' %}">Add Pet</a>
+        <a href="{% url 'add_feedback' %}">Feedback</a>
+        {% endif %}
+
+        {% if user.is_staff %}
+            <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        {% endif %}
+    </nav>
+
+    <div class="auth-links">
+        {% if user.is_authenticated %}
+            <span class="username">Hello, {{ user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Log in</a>
+            <a href="{% url 'signup' %}" class="signup">Sign Up</a>
+        {% endif %}
+    </div>
+</header>
+
+
+<!-- PAGE CONTENT -->
+<main class="page-content">
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>

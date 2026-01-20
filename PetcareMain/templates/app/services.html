@@ -1,0 +1,32 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="services-section">
+    <div class="services-header">
+        <h1><b>OUR SERVICE</b></h1>
+    </div>
+
+    <div class="services-grid">
+        <a href="{% url 'book_service' 'pet-walking' %}" class="service-card dog">
+            <img src="{% static 'image/dog-walking.png' %}" alt="Dog" class="dogwalk" style="width: 200px; height: 200px;">
+            <h3 class="service-name">WALKING</h3>
+        </a>
+
+        <a href="{% url 'book_service' 'pet-training' %}" class="service-card cat">
+            <img src="{% static 'image/dog (1).png' %}" alt="Dog" class="dogwalk" style="width: 200px; height: 200px;">
+            <h3 class="service-name">TRAINING</h3>
+        </a>
+
+        <a href="{% url 'book_service' 'pet-grooming' %}" class="service-card grooming">
+            <img src="{% static 'image/grooming.png' %}" alt="Dog" class="dogwalk" style="width: 200px; height: 200px;">
+            <h3 class="service-name">GROOMING</h3>
+        </a>
+
+        <a href="{% url 'book_service' 'veterinary' %}" class="service-card vet">
+            <img src="{% static 'image/veterinarian.png' %}" alt="Dog" class="dogwalk" style="width: 200px; height: 200px;">
+            <h3 class="service-name">VETERINARY</h3>
+        </a>
+    </div>
+</section>
+{% endblock %}

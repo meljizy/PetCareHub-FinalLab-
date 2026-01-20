@@ -1,0 +1,112 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="admin-dashboard">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside class="admin-sidebar">
+        <h3 class="sidebar-title">ADMIN PANEL</h3>
+
+        <div class="admin-profile">
+            <p class="admin-username">
+                {{ request.user.username }}
+            </p>
+            <small class="admin-role">Administrator</small>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="active">Dashboard</li>
+        </ul>
+    </aside>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <section class="admin-content">
+
+        <div class="page-header">
+            <h2 class="page-title"><b>PET TASK DASHBOARD</b></h2>
+            <p class="page-subtitle">
+                Manage and complete pet service tasks
+            </p>
+        </div>
+
+        <!-- =========================
+             TASK TABLE
+        ========================== -->
+        <div class="dashboard-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Pet</th>
+                        <th>Owner</th>
+                        <th>Task</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+
+                        <td>{{ task.pet.name }}</td>
+                        <td>{{ task.pet.owner.username }}</td>
+                        <td>{{ task.name }}</td>
+
+                        <td>{{ task.date|default:"—" }}</td>
+                        <td>{{ task.time|default:"—" }}</td>
+                        <td>{{ task.notes|default:"—" }}</td>
+
+                        <td>
+                            {% if task.completed %}
+                                <span class="status completed">
+                                    Completed
+                                </span>
+                            {% else %}
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if not task.completed %}
+                                <form
+                                    method="POST"
+                                    action="{% url 'mark_task_complete' task.id %}"
+                                    class="complete-form"
+                                >
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-complete">
+                                        Mark Complete
+                                    </button>
+                                </form>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="empty-row">
+                            No pet tasks available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+</div>
+
+{% endblock %}

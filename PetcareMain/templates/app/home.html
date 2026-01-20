@@ -1,0 +1,46 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>COMPASSIONATE CARE FOR EVERY PET</h1>
+    <p>
+        Providing gentle, professional care to keep your pets
+        healthy, happy, and loved every step of the way.
+    </p>
+    <a href="{% url 'pet_type' %}" class="start-btn">Start</a>
+</section>
+
+<section class="features" style="margin-top: 50px;">
+    <div class="feature-box">
+        <h3>Personalized Pet<br>Care Plans</h3>
+    </div>
+    <div class="divider"></div>
+    <div class="feature-box">
+        <h3>Care Tips</h3>
+    </div>
+    <div class="divider"></div>
+    <div class="feature-box">
+        <h3>Total Wellness<br>Approach</h3>
+    </div>
+</section>
+
+<!-- Feedback Section -->
+<section class="feedback-section" style="margin-top: 50px;">
+
+    {% if feedbacks %}
+        <div class="feedback-grid" style="display: flex; flex-wrap: wrap; gap: 20px;">
+            {% for feedback in feedbacks %}
+                <div class="feedback-card" style="border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 300px;">
+                    <p><strong>{{ feedback.user.username }}</strong> on <em>{{ feedback.pet.name }}</em>:</p>
+                    <p>{{ feedback.content }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+</section>
+
+{% endblock %}

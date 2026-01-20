@@ -1,0 +1,191 @@
+
+
+.my-pets-section {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.my-pets-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.my-pets-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.my-pets-title {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* ===== PET GRID ===== */
+.pets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ===== PET CARD ===== */
+.pet-card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.3s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+}
+
+/* CARD HEADER */
+.pet-card-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.pet-icon {
+    font-size: 50px;
+}
+
+/* CARD BODY */
+.pet-card-body {
+    text-align: center;
+}
+
+.pet-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.pet-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 13px;
+    color: #888;
+}
+
+.info-value {
+    font-weight: 600;
+}
+
+/* NOTES */
+.pet-notes {
+    margin-top: 15px;
+}
+
+.pet-notes p {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* CARD FOOTER */
+.pet-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* BUTTON COLORS */
+.edit-btn {
+    background: #e6f0ff;
+    color: #0056b3;
+}
+
+.feedback-btn {
+    background: #ffe6f0;
+    color: #b3005e;
+}
+
+.delete-btn {
+    background: #ffeaea;
+    color: #b30000;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+.no-pets-container {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 50px 40px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    gap: 18px;
+}
+
+.no-pets-icon {
+    font-size: 70px;
+}
+
+.no-pets-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.no-pets-text {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+/* EMPTY BUTTON */
+.no-pets-btn {
+    margin-top: 15px;
+    padding: 14px 35px;
+    background: #ffb6c1;
+    color: #000;
+    border-radius: 35px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.no-pets-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}

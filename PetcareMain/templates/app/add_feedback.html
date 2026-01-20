@@ -1,0 +1,52 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/feedback.css' %}">
+
+<section class="feedback-section">
+
+    <h1 class="feedback-title"><b>USER FEEDBACK</b></h1>
+
+    <!-- FEEDBACK LIST -->
+    <div class="feedback-container">
+        {% for fb in feedbacks %}
+        <div class="feedback-card">
+
+            <div class="feedback-header">
+                <div class="avatar">
+                    {{ fb.user.username|first|upper }}
+                </div>
+
+                <div class="user-info">
+                    <h4>{{ fb.user.username }}</h4>
+                    <span>Verified User</span>
+                </div>
+            </div>
+
+            <p class="feedback-text">
+                {{ fb.content }}
+            </p>
+
+        </div>
+        {% empty %}
+        <p>No feedback yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- FEEDBACK FORM -->
+    <div class="feedback-form-wrapper">
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="comment"
+                      placeholder="Write your feedback here..."
+                      required></textarea>
+
+            <button type="submit" class="btn-submit">
+                Submit Feedback
+            </button>
+        </form>
+    </div>
+
+</section>
+{% endblock %}

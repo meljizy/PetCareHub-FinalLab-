@@ -1,0 +1,114 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="my-pets-section">
+    <div class="my-pets-container">
+
+        <!-- HEADER -->
+        <div class="my-pets-header">
+            <h1 class="my-pets-title"><b>MY PETS</b></h1>
+        </div>
+
+        <!-- MESSAGES -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- PET LIST -->
+        {% if pets %}
+        <div class="pets-grid">
+
+            {% for pet in pets %}
+            <div class="pet-card">
+
+                <!-- CARD HEADER / ICON -->
+                <div class="pet-card-header">
+                    <div class="pet-icon">
+                        {% if pet.pet_type.name == "Dog" %}
+                            🐕
+                        {% elif pet.pet_type.name == "Cat" %}
+                            🐱
+                        {% elif pet.pet_type.name == "Bird" %}
+                            🐦
+                        {% else %}
+                            🐾
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- CARD BODY -->
+                <div class="pet-card-body">
+                    <h3 class="pet-name">{{ pet.name }}</h3>
+
+                    <div class="pet-info">
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value">{{ pet.pet_type.name }}</span>
+                        </div>
+
+                        {% if pet.age %}
+                        <div class="info-item">
+                            <span class="info-label">Age</span>
+                            <span class="info-value">{{ pet.age }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if pet.notes %}
+                    <div class="pet-notes">
+                        <span class="info-label">Notes</span>
+                        <p class="info-value">{{ pet.notes }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- CARD ACTIONS -->
+                <div class="pet-card-footer">
+
+                    <a href="{% url 'edit_pet' pet.id %}"
+                       class="action-btn edit-btn">
+                        ✏️ Edit
+                    </a>
+
+                    <a href="{% url 'add_feedback' %}?pet={{ pet.id }}"
+                       class="action-btn feedback-btn">
+                        💬 Feedback
+                    </a>
+
+                    <a href="{% url 'delete_pet' pet.id %}"
+                       class="action-btn delete-btn"
+                       onclick="return confirm('Are you sure you want to delete {{ pet.name }}?')">
+                        🗑️ Delete
+                    </a>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <!-- EMPTY STATE -->
+        <div class="no-pets-container">
+            <div class="no-pets-icon">🐾</div>
+            <h2 class="no-pets-title">No Pets Yet</h2>
+            <p class="no-pets-text">
+                You haven't added any pets yet. Start by adding your first pet!
+            </p>
+            <a href="{% url 'add_pet' %}" class="no-pets-btn">
+                ➕ Add Your First Pet
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,126 @@
+
+.admin-dashboard {
+    display: flex;
+    min-height: 85vh;
+}
+
+
+.admin-sidebar {
+    width: 260px;
+    background: #f5f7fa;
+    padding: 25px;
+}
+
+.sidebar-title {
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.admin-profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.admin-profile img {
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.admin-profile p {
+    font-weight: bold;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.sidebar-menu li.active,
+.sidebar-menu li:hover {
+    background: #f8c8dc;
+}
+
+
+.admin-content {
+    flex: 1;
+    padding: 35px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.page-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+
+.dashboard-table-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px;
+    text-align: center;
+}
+
+.admin-table th {
+    background: #f8c8dc;
+}
+
+.admin-table tr:nth-child(even) {
+    background: #fff5f9;
+}
+
+
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+
+.btn-complete {
+    background: #28a745;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-complete:hover {
+    background: #218838;
+}
+
+.empty-row {
+    color: #777;
+}

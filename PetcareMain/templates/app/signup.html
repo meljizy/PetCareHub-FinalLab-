@@ -1,0 +1,33 @@
+{% extends 'app/base.html' %}
+{% block content %}
+
+<section class="auth-page">
+    <div class="auth-card">
+        <h1 class="auth-title">SIGN UP</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password1" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="password2" required>
+
+            <button type="submit" class="auth-btn">Create Account</button>
+
+            <p class="auth-footer">
+                May account ka na?
+                <a href="{% url 'login' %}">Log in</a>
+            </p>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="pet-type-section">
+    <h1 class="pet-type-title">CARE TIPS</h1>
+    <div class="pet-type-container">
+
+        <!-- Card → Add Pet -->
+        <a href="{% url 'add_pet' %}" class="pet-card">
+            <div class="window-bar">X □ –</div>
+            <img src="{% static 'image/dog1.png' %}" alt="Dog">
+            <h3>Dog</h3>
+            <p class="service-description">
+                Dogs thrive on balanced diet, play, grooming, and vet check-ups.
+            </p>
+        </a>
+
+        <a href="{% url 'add_pet' %}" class="pet-card">
+            <div class="window-bar">X □ –</div>
+            <img src="{% static 'image/cat1.png' %}" alt="Cat">
+            <h3>Cat</h3>
+            <p class="service-description">
+                Cats need proper meals, litter maintenance, enrichment, and grooming.
+            </p>
+        </a>
+
+        <a href="{% url 'add_pet' %}" class="pet-card">
+            <div class="window-bar">X □ –</div>
+            <img src="{% static 'image/bird1.png' %}" alt="Bird">
+            <h3>Bird</h3>
+            <p class="service-description">
+                Birds require varied diet, clean cage, social interaction, and safe surroundings.
+            </p>
+        </a>
+
+    </div>
+</section>
+{% endblock %}
